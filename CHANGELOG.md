@@ -1,5 +1,104 @@
 # Changelog
 
+## [1.2.2] - 2026-09-26
+
+### Added
+
+- `.agents/skills/journal-to-intention/SKILL.md`「自查」节：忠实度、约束完整、张力标注、跨层去重、格式与分类、覆盖度六项标准，附反例
+
+### Fixed
+
+- `default/intention/business.md`：发布分流移除与 roadmap 重复的「交给团队」；规模化培养补回「不等单个人成长」约束并标注与「带人须有收益」的解耦条件
+- `default/intention/ai.md`：提问先行降格为「鼓励提问」；上下文条目明确「事实与约束给全」，修剪条目标注「去噪而非删事实」
+- `default/intention/creative.md`：与 `insight/creative.md` 同源条目改为互链，保留指令形式
+
+## [1.2.1] - 2026-09-26
+
+### Added
+
+- `.agents/skills/journal-to-intention/`：从日志提取人类意图写入 `<集>/intention/`，收录 AI 提问时人类的回答与交互摩擦处的主动澄清，用于对齐人机协作信息
+- `default/intention/`：`default/` 记忆集的对齐层，按主题分文件与 insight/roadmap 对齐，首发 `ai` / `business` / `creative` / `platform` 四个主题文件共 11 条意图（`write/` 集暂不启用）
+- AGENTS.md、README.md：目录边界、边界规则、数据流与触发规则登记 `intention/` 层及 `journal-to-intention` skill
+
+## [1.2.0] - 2026-09-26
+
+**定位说明**：记忆仓库由「单记忆集四层平铺」改为「多记忆集」架构。顶层按主题域划分为记忆集，每个记忆集内保持 `journal/ profile/ insight/ roadmap/` 同构四层；蒸馏在同一集内闭环，不跨集搬运。同时从 `assets/fiction` 收编创作记忆，建立 `write/` 记忆集。
+
+### 破坏性变更与迁移指南
+
+所有原有路径整体下沉一层，原根级四层目录即 `default/` 记忆集；原 `journal/default/` 中间层被摊平进 `default/journal/`。按旧路径读取或写入会落空，需按下表迁移：
+
+| 旧路径 | 新路径 |
+|--------|--------|
+| `journal/YYYY-MM-DD.md` | `default/YYYY-MM-DD.md`（集根，当天） |
+| `journal/default/YYYY-MM-DD.md` | `default/journal/YYYY-MM-DD.md`（历史） |
+| `profile/{emotions,values,triggers,methods,expressions}.md` | `default/profile/` 同名 |
+| `insight/{business,platform,ai,creative}.md` | `default/insight/` 同名 |
+| `roadmap/{business,platform,creative}.md` | `default/roadmap/` 同名 |
+| `assets/fiction/创作谈/**` | `write/**`（跨子模块） |
+
+AGENTS.md、README.md 与 `journal-to-*` 三个 skill 已同步改为 `<集>/` 前缀写法，并新增分集规则：写入前判定主题域，两集都像时归 `default/`；蒸馏不跨集。
+
+### Added
+
+- `write/`：写作记忆集，收录创作日志（2026-09-05 ~ 2026-09-25）、创作档案（创作动机 / 创作方法 / 创作困境）、创作认知洞察与作品路线图（三部曲世界观 / 职场言情 / 重生言情），迁自 `assets/fiction/创作谈/`
+- AGENTS.md「记忆集」节：分集表、分集规则与四层同构约定
+
+### Changed
+
+- 顶层结构：根级 `journal/ profile/ insight/ roadmap/` 下沉为 `default/` 记忆集
+- `journal/`：取消按来源的 `default/` 中间层；当天日志置于集根，历史日志平铺于 `<集>/journal/`
+- AGENTS.md 新增「日志落位」规则：当天日志放集根便于手机端直接写入，更早日志归 `<集>/journal/`
+- AGENTS.md、README.md：目录边界、数据流与触发规则改为 `<集>/` 前缀，触发规则明确蒸馏限同一记忆集内
+- `.agents/skills/journal-to-{profile,roadmap,insight}/SKILL.md`：扫描范围改为本集全部日志且不读其他集，输出路径改为 `<集>/` 前缀，按集举例
+- `.agents/skills/journal-to-profile/SKILL.md`：参照口吻的路径由 `../fiction/草稿箱/2_情绪日记/` 修正为 `../fiction/观察站/1_情绪日记/`
+
+### Removed
+
+- 根级 `journal/`、`profile/`、`insight/`、`roadmap/` 目录（迁入 `default/`，路径见上表）
+- `journal/default/` 中间层（摊平进 `default/journal/`）
+
+## [1.1.1] - 2026-09-26
+
+认知洞察层：新增 journal-to-insight skill，日志经第三条蒸馏管线产出 `insight/` 认知洞察（已确认/假说分级），时间线 → 特征/认知/方向的分层成形。
+
+### Added
+
+- `insight/`：认知洞察首批（business / platform / ai / creative），8 条命题按已确认/假说分级
+- `.agents/skills/journal-to-insight/`：日志提炼认知洞察 skill（三问过滤 + 命题判据 + 证据分级 + 跨层晋升规则）
+- AGENTS.md 触发规则：日志更新后自动执行三蒸馏（档案 / 路线图 / 洞察）
+
+### Changed
+
+- AGENTS.md、README.md：目录边界与数据流补充认知层，Skill 索引登记 journal-to-insight
+- `roadmap/creative.md`：新增待决策「memory→fiction 链路打通」（来自 09-26 日志蒸馏）
+- `profile/expressions.md`：「从记忆到小说」机制命题移入 `insight/creative.md`，原处改留导引
+
+## [1.1.0] - 2026-09-26
+
+个人档案与双蒸馏管线：日志经显式提炼层蒸馏为个人档案（特征）与主题路线图（方向），两条蒸馏均由 skill 规范并挂载自动触发。
+
+### Added
+
+- `profile/`：五轴个人档案（emotions 情绪 / values 价值观 / triggers 触发点 / methods 方法论 / expressions 表达）
+- `roadmap/`：主题路线图首批（business / platform / creative），章节序为目标（含元目标）→ 核心问题 → 已/待决策
+- `.agents/skills/journal-to-profile/`：日志蒸馏个人档案 skill
+- `.agents/skills/journal-to-roadmap/`：日志蒸馏方向路线图 skill
+- AGENTS.md 触发规则：日志更新后自动执行双蒸馏
+- `journal/`：2026-08-10 ~ 2026-09-25 日报
+
+### Changed
+
+- AGENTS.md：重组为目录边界 → 工作流 → 行为约束结构，Skill 索引与触发规则统一挂载
+- README.md：重写，补充目录结构与双分支数据流
+
+### Removed
+
+- `roadmap/qtfounder.md`：迁移至 `apps/qtfounder/ROADMAP.md`（平台路线图归所属应用仓库）
+- `journal/default/` 2026-07-29 ~ 2026-09-19 共 53 篇归档至 `assets/archive/journal/default/`
+- `insight/`、`context/` 笔记迁出（分别至 quanttide-tech 与 laboratory docs）
+- `intention/`、`report/` 过时文件，`handbook/` 部分文档移出，voice-input 与战棋推演文档清理
+
 ## [1.0.0] - 2026-08-10
 
 首个正式发布（1.0.0）：report 与 roadmap 目录结构扁平化后趋于稳定，后续遵循语义化版本规范，破坏性变更将单独声明。
