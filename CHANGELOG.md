@@ -1,5 +1,29 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- `write/essay/`：三篇创作档案（创作动机 / 创作方法 / 创作困境）迁出至 `quanttide-handbook-of-founder` 的 `write/`
+- `write/history/`：三篇作品历史与设定（职场言情 / 重生言情 / 三部曲世界观）迁出至 `quanttide-history-of-founder` 的 `write/`
+- `work/laboratory/`：认知地图推理工具（cmap）迁出至 `quanttide-founder-lab` 的 `examples/cognitive-map/`
+
+## [1.4.1] - 2026-10-13
+
+### Changed
+
+- `write/` 集档案重排：三轴档案（创作动机 / 创作方法 / 创作困境）由 `profile/` 移至 `essay/`；作品设定由 `library/<作品>/plot.md` 移至 `profile/<作品>.md`，`library/职场言情/女主.md` 移除
+
+## [1.4.0] - 2026-10-13
+
+### Changed
+
+- 仓库更名为 `quanttide-context-of-founder`（原 `quanttide-memory-of-founder`，旧链接自动重定向）；主仓库子模块路径先后由 `assets/memory` → `assets/context` → `data/context`；README 目录树、`default/README.md` 与各集 `index.ttl` 前缀（`urn:quanttide-memory:` → `urn:quanttide-context:`）已同步
+- `default/journal/`：23 篇原始日志（2026-09-20 ~ 2026-10-12）迁出至 `quanttide-journal-of-founder` 的 `default/<YYYY-MM>/`
+- `fiction/journal/`：21 篇创作日志（2026-09-05 ~ 2026-10-11，含集根 `fiction/2026-10-11.md`）迁出至 `quanttide-journal-of-founder` 的 `write/<YYYY-MM>/`
+- `work/journal/`：10 篇工作日志（2026-10-03 ~ 2026-10-12）迁出至 `quanttide-journal-of-founder` 的 `work/<YYYY-MM>/`
+- **记忆集 `fiction/` 更名 `write/`**（内容逐字节不变，git rename）；AGENTS.md、README.md、`write/index.ttl` 前缀（`urn:quanttide-context:fiction:` → `urn:quanttide-context:write:`）与 `default/profile/expressions.md`、`.agents/skills/journal-to-profile` 引用同步
+
 ## [1.3.1] - 2026-09-27
 
 ### Added
