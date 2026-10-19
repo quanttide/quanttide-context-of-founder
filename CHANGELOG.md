@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- `work/report/work-spec-intent.md`：迁出至报告仓的 `specification/index.md`（来源侧不留副本，`work/report/` 目录一并去掉）
+
 ### Changed
 
 - `media/profile/肆季味.md`：迁出至 `quanttide-library-of-founder` 的 `media/`
@@ -13,6 +17,12 @@
 - `work/laboratory/`：认知地图推理工具（cmap）迁出至 `quanttide-founder-lab` 的 `examples/cognitive-map/`
 - `default/profile/`、`work/profile/`、`write/profile/`：三处档案迁出至新仓 `quanttide-profile-of-founder`，对应其 `default/`、`work/`、`write/`；主仓挂载点为 `data/profile`（映射：`data/context/<集>/profile/` → `data/profile/<集>/`）。档案仓随后按用途重组为 `think/`、`work/`、`write/`，分区不再与记忆集一一对应（见 profile 仓 CHANGELOG）
 - `media/profile/`：当日随迁后迁回本仓（`肆季味.md`，媒体素材的对象档案与素材同住）
+
+### Removed
+
+- `work/specification/`：删除任务蓝图、产物、产物契约三篇草案；相关讨论已成文于论文仓 `quanttide-essay-of-founder` 的 `work/`
+- `work/gallery/implement.md`：整理为手册仓的 `work/background-implementation-delegation.md`，来源侧不留副本，`work/gallery/` 目录一并去掉
+- `work/brochure/clarify-cli-and-skill.md`：整理为宣传册仓的 `code/clarify.md`，来源侧不留副本，`work/brochure/` 目录一并去掉
 
 ## [1.4.1] - 2026-10-13
 
