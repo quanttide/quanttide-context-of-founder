@@ -2,12 +2,34 @@
 
 ## [Unreleased]
 
+### Changed
+
+- `AGENTS.md`、`README.md`：移除 `journal-to-profile` 的触发规则与索引；该 Skill 已从主仓删除，蒸馏通道由四条改为三条
+
+## [1.5.1] - 2026-10-24
+
+### Changed
+
+- `work/bylaw/founder-charter.md`、`work/handbook/roadmap-maintenance-handbook.md`、`work/handbook/mobile-workflow-handbook.md`：三篇草稿由中文 UUID 文件名改为英文名，并补 YAML 前置元数据 `author: agent`、`status: draft`
+
+### Removed
+
+- `work/tutorial/`：AI 原生创意工作、创意工作入门两篇迁出至教程仓 `create/`，来源侧不留副本
+- `work/roadmap/`：文档审计技术路线图迁入 `qtfounder` CLI 开发指南，来源侧不留副本
+- `work/insight/`：人机协作的两笔账草稿已成文于论文仓 `meta/human-ai-collaboration.md`，来源侧不留副本
+
+## [1.5.0] - 2026-10-24
+
 ### Added
 
 - `work/report/work-spec-intent.md`：迁出至报告仓的 `specification/index.md`（来源侧不留副本，`work/report/` 目录一并去掉）
 
 ### Changed
 
+- **章程与手册按加粗、分割线审计结果整理**：`work/bylaw/founder-charter.md` 删掉 7 条装饰分割线、每行并排的加粗减到一处、结尾两句去掉整句加粗；`work/handbook/roadmap-maintenance-handbook.md` 删掉 5 条分割线、加粗压到每千字十处以内。两篇复查均为 0
+- **文档结构整理**：按 `qtfounder docs` 的审计结果清理——AGENTS.md 的记忆集表与目录表去掉排版表头「说明」「示例」，两张两列表改成列表，触发规则四条合成一段，两条超长规则压短；`default/README.md` 表头「内容」改「段落」；`work/handbook/roadmap-maintenance-handbook.md` 与 `work/bylaw/founder-charter.md` 的三段式列表改成散文。复查从 14 处降到 0
+- **README.md 与 CONTRIBUTING.md 重写**：README 只讲定位、目录与数据流，补上 `life/` 与 `work/` 的集内结构；CONTRIBUTING 按记日志、蒸馏、迁出、提交、输出、文档维护六节重组，移除与本仓无关的内容与重复表格
+- **AGENTS.md 与 CONTRIBUTING.md 分离**：工作原则、输出规范、Git 提交规范、Skill 维护迁入新建的 `CONTRIBUTING.md`；AGENTS.md 只留记忆集、分层边界、触发规则与 Skill 索引，并新增「相关文档」「如何维护 AGENTS.md」；README 相关文档表同步
 - `media/profile/肆季味.md`：迁出至 `quanttide-library-of-founder` 的 `media/`
 - `think/journal/`：2 篇日志（2026-10-17 ~ 2026-10-18）迁出至 `quanttide-journal-of-founder` 的 `think/<YYYY-MM>/`
 - `work/roadmap/`：澄清意图三篇草稿整理后迁出至 `quanttide-roadmap-of-founder` 的 `work/`（`clarify-intent.md`、`clarify-intent-cli.md`、`clarify-intent-skill.md`）；命令行前缀修正为 `qtfounder work clarify`，命名统一为「澄清意图」；主仓挂载点 `data/roadmap`
@@ -20,6 +42,8 @@
 
 ### Removed
 
+- `.agents/skills/journal-to-{profile,roadmap,insight,intention}/`：四个蒸馏 Skill 迁出至主仓 `quanttide-founder` 的 `.agents/skills/`，本仓不再存放 Skill 文件；AGENTS.md 触发规则与 Skill 索引改为指向主仓，README 目录标注同步
+- `write/`：写作主线记忆集清空后删除（日志已入 `quanttide-journal-of-founder` 的 `write/`，其余内容已迁 profile / roadmap / handbook / history）；README 与 AGENTS.md 记忆集列表同步
 - `work/specification/`：删除任务蓝图、产物、产物契约三篇草案；相关讨论已成文于论文仓 `quanttide-essay-of-founder` 的 `work/`
 - `work/gallery/implement.md`：整理为手册仓的 `work/background-implementation-delegation.md`，来源侧不留副本，`work/gallery/` 目录一并去掉
 - `work/brochure/clarify-cli-and-skill.md`：整理为宣传册仓的 `code/clarify.md`，来源侧不留副本，`work/brochure/` 目录一并去掉
