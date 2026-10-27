@@ -2,12 +2,17 @@
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-10-27
+
 ### Added
 
+- `product/README.md`：集内结构与 code / product 的边界
+- `product/intention/`：商务报价工具、人机协作的摩擦与意图校验两篇意图草稿，从 2026-10-27 工作日志提炼
 - `game/roadmap/index.md`：数值参数的具体落地——按参数组列出单位、初值、写入位置与启用阶段，待取值回填
 
 ### Changed
 
+- `product/README.md`、`product/TODO.md`：意图草稿迁出后同步目录与去处，code / product 边界指向 `README.md`
 - `AGENTS.md`、`CONTRIBUTING.md`：分诊入口 Skill 的路径改为随 `qtfounder` 发布、装在 `~/.agents/skills/`
 - `AGENTS.md`、`README.md`、`CONTRIBUTING.md`：分诊入口 Skill 改名 `meta-classify`，与主仓合并后的 `meta-domain`／`meta-category` 对齐
 - `AGENTS.md`、`README.md`、`CONTRIBUTING.md`：三条蒸馏合并为一次分诊，统一走主仓的 `meta-category`；三个 `journal-to-*` Skill 已并入该 Skill，本仓只留一处入口
@@ -17,6 +22,22 @@
 
 ### Removed
 
+- `life/`、`work/`、`product/`：三个集清空后删除；`product/README.md` 的 code / product 边界规则并入 `data/profile/product/index.md`
+- `fiction/journal/2026-10-27.md`、`life/journal/2026-10-27.md`、`work/journal/2026-10-27.md`：迁入日志仓 `data/journal/`（fiction 落 `write/`），正文未改
+- `work/TODO.md`、`fiction/TODO.md`、`product/TODO.md`：任务项全部并入档案仓 `data/profile/execute/index.md`，来源侧不留副本
+- `work/handbook/code-plan.md`：迁入手册仓 `docs/handbook/code/plan.md`，正文未改
+- `work/toolkit/agent-skill-rust.md`：迁入教程仓 `docs/tutorial/agent/skill.md`，正文未改
+- `work/profile/execute.md`：迁入档案仓 `data/profile/execute/execute.md`，正文未改
+- `create/老街.md`：迁入档案仓 `data/profile/create/laojie.md`，正文未改
+- `life/insight/pressure-and-decision.md`、`life/insight/work-life-balance.md`：提炼进洞察仓 `data/insight/life/`，按成篇体例改写，来源侧不留副本
+- `game/insight/指挥官决心.md`、`game/intention/index.md`：迁入游戏仓 `assets/qtgame-war/docs/dev-guide/`（`yudong-sample.md`、`params.md`），正文未改
+- `work/bylaw/founder-charter.md`：迁入章程仓 `docs/bylaw/intro/founder-charter.md`，正文未改，来源侧不留副本
+- `work/handbook/mobile-workflow-handbook.md`、`work/handbook/roadmap-maintenance-handbook.md`：迁入手册仓 `docs/handbook/work/`（`mobile-workflow.md`、`roadmap-maintenance.md`），正文未改
+- `work/library/AI 防御性对话.md`、`work/report/识别防御性表达的风格.md`：迁入素材库 `data/library/agent/`（`defensive-dialogue-sources.md`、`defensive-style-detection.md`），正文未改
+- `life/essay/pressure.md`：迁入论文仓 `docs/essay/life/pressure.md`，正文未改
+- `game/library/wargaming.md`、`game/insight/兵棋推演豫东战役.md`：迁入教程仓 `docs/tutorial/game/`（`wargaming-intro.md`、`yudong-campaign.md`），正文未改
+- `product/intention/`：商务报价工具、人机协作的摩擦与意图校验两篇草稿迁入意图仓 `data/intention/` 的 `qtcloud-business/`、`qtcloud-agent/`，按意图仓体例改写，来源侧不留副本
+- `default/insight/`：创始人角色、开源公司与复制组织、消除摩擦的平台三篇对话底稿提炼进洞察仓 `org/`，来源侧不留副本；`default/` 只留 `journal/` 与 `profile/`
 - `game/roadmap/`：七篇路线图草稿按主题迁入路线图仓 `qtgame-war/code/`——系统契约、指挥部、验收系统、数值参数、架构检查各立一篇，开发顺序与全局前提并入 `index.md`，来源侧不留副本
 - `game/intention/index.md`：玩法设想按资产归位，意图迁入 `quanttide-intention-of-founder` 的 `qtgame-war/`，对外说法迁入 `quanttide-brochure-of-founder` 的 `qtgame-war/`，来源侧不留副本
 - `game/insight/`：目录清空，本仓不留空目录
