@@ -2,3 +2,5 @@
 
 从产品研发第二大脑分拆产品运营第二大脑，operation 和 product-operation。
 
+创始人上下文分离运营上下文，并整理仓库。
+
