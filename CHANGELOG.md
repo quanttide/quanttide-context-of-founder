@@ -8,6 +8,10 @@
 
 ### Removed
 
+- **归位改手工**：`qtfounder asset maintain` 已下线（2026-12-11）。`AGENTS.md`／`README.md`／`CONTRIBUTING.md`／`default/README.md` 去掉该命令与参数说明，改为「隔天手工搬、先查同名冲突、源侧不留复制件」；规则源仍指资产契约，路径由过时的 `src/meta/default-contract.toml` 更正为 `apps/qtfounder/src/cli/src/asset/default-contract.toml`
+
+### Removed
+
 - `fiction/` 迁至 quanttide-context-of-fiction-production（美学风格、镜头语言、创作现场日志）
 
 ### Removed
