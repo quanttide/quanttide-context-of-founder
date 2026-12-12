@@ -8,6 +8,10 @@
 
 ### Removed
 
+- `operation/` 整片迁出至 quanttide-context-of-product-operation（产品运营领域语境仓）：`journal/2026-12-12.md`、`profile/qtclass.md`、`platform/{lite,studio}.md`、`roadmap/index.md`，创始人与产品运营的上下文自此分离
+
+### Removed
+
 - **归位改手工**：`qtfounder asset maintain` 已下线（2026-12-11）。`AGENTS.md`／`README.md`／`CONTRIBUTING.md`／`default/README.md` 去掉该命令与参数说明，改为「隔天手工搬、先查同名冲突、源侧不留复制件」；规则源仍指资产契约，路径由过时的 `src/meta/default-contract.toml` 更正为 `apps/qtfounder/src/cli/src/asset/default-contract.toml`
 
 ### Removed
