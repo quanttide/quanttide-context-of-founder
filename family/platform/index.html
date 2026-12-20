@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>家庭快递 · 真实数据版</title>
+<style>
+  :root{
+    --green:#2E7D5B; --green-light:#E8F3EE;
+    --orange:#D9822B; --orange-light:#FDF0E3;
+    --blue:#2B6CB0; --blue-light:#E6F0FA;
+    --purple:#6B46C1; --purple-light:#F0EAFB;
+    --red:#C53030;
+    --text:#1A202C; --muted:#718096; --line:#E2E8F0; --bg:#F5F6F8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:#DDE3EA; display:flex; justify-content:center; align-items:center;
+    min-height:100vh; color:var(--text);
+  }
+  .phone{
+    width:390px; height:800px; max-height:92vh; background:var(--bg);
+    border-radius:44px; box-shadow:0 24px 60px rgba(0,0,0,.28);
+    overflow:hidden; display:flex; flex-direction:column; position:relative;
+  }
+  .statusbar{
+    height:44px; display:flex; justify-content:space-between; align-items:center;
+    padding:0 26px; font-size:14px; font-weight:600; flex-shrink:0;
+  }
+  .sb-dots{display:flex; gap:3px; align-items:flex-end;}
+  .sb-dots i{width:4px; border-radius:1px; background:var(--text); display:block;}
+  .sb-dots i:nth-child(1){height:6px;}
+  .sb-dots i:nth-child(2){height:9px;}
+  .sb-dots i:nth-child(3){height:12px;}
+
+  #app{flex:1; min-height:0; display:flex; flex-direction:column;}
+  .page{flex:1; display:flex; flex-direction:column; min-height:0;}
+
+  .header{
+    padding:6px 20px 12px; display:flex; justify-content:space-between;
+    align-items:flex-start; flex-shrink:0;
+  }
+  .title{font-size:24px; font-weight:700; letter-spacing:-.5px;}
+  .subtitle{font-size:14px; color:var(--muted); margin-top:4px;}
+  .add-btn{
+    width:40px; height:40px; border-radius:50%; background:var(--green);
+    color:#fff; border:none; font-size:24px; line-height:1; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 12px rgba(46,125,91,.3);
+  }
+
+  .content{flex:1; overflow-y:auto; padding:0 16px 16px;}
+  .content::-webkit-scrollbar{display:none;}
+
+  .filter{display:flex; gap:8px; margin:0 0 14px;}
+  .filter button{
+    padding:8px 16px; border-radius:20px; border:none; cursor:pointer;
+    font-size:14px; font-weight:600; background:#fff; color:#718096;
+    box-shadow:0 1px 4px rgba(0,0,0,.04);
+  }
+  .filter button.active{background:var(--green); color:#fff;}
+
+  .trip-tip{
+    background:var(--blue-light); color:var(--blue);
+    border-radius:14px; padding:10px 14px; font-size:13px; font-weight:600;
+    margin-bottom:12px; display:flex; align-items:center; gap:8px;
+  }
+
+  .card{
+    background:#fff; border-radius:18px; padding:16px 18px; margin-bottom:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,.04); cursor:pointer;
+    transition:transform .15s;
+  }
+  .card:active{transform:scale(.985);}
+  .card-top{display:flex; justify-content:space-between; align-items:center; gap:8px;}
+  .item-title{font-size:16px; font-weight:700; color:#2D3748;}
+  .tag{font-size:12px; font-weight:600; padding:3px 10px; border-radius:20px; white-space:nowrap;}
+  .tag-waiting{background:var(--orange-light); color:var(--orange);}
+  .tag-claimed{background:var(--blue-light); color:var(--blue);}
+  .tag-picked{background:var(--purple-light); color:var(--purple);}
+  .tag-stored{background:var(--green-light); color:var(--green);}
+  .tag-archived{background:#EDF2F7; color:#A0AEC0;}
+
+  .code{
+    font-size:28px; font-weight:700; letter-spacing:1px;
+    font-family:"SF Mono",ui-monospace,Menlo,monospace;
+    margin:10px 0 4px;
+  }
+  .tail{font-size:13px; color:#4A5568; margin-bottom:4px;}
+  .meta{font-size:13px; color:var(--muted); line-height:1.55;}
+  .warn-note{
+    margin-top:10px; background:#FFFBEB; color:#92400E; border-radius:10px;
+    padding:8px 10px; font-size:13px; line-height:1.4;
+  }
+  .card-bottom{display:flex; justify-content:space-between; align-items:center; margin-top:12px;}
+  .who{font-size:13px; color:var(--blue); font-weight:500;}
+  .btn-mini{
+    background:var(--green); color:#fff; border:none; padding:8px 16px;
+    border-radius:20px; font-size:13px; font-weight:600; cursor:pointer;
+  }
+  .empty{text-align:center; color:#A0AEC0; padding:70px 20px; font-size:15px;}
+
+  .tabbar{
+    display:flex; border-top:1px solid var(--line);
+    background:rgba(255,255,255,.94); backdrop-filter:blur(10px);
+    flex-shrink:0; padding-bottom:10px;
+  }
+  .tab{
+    flex:1; display:flex; flex-direction:column; align-items:center;
+    padding:10px 0 2px; color:#A0AEC0; font-size:11px; cursor:pointer; gap:3px;
+  }
+  .tab.active{color:var(--green);}
+  .tab svg{width:22px; height:22px;}
+
+  .detail-head{
+    display:flex; align-items:center; gap:8px; padding:6px 16px 10px; flex-shrink:0;
+  }
+  .back{
+    width:36px; height:36px; border-radius:50%; border:none; background:transparent;
+    font-size:28px; line-height:1; color:var(--text); cursor:pointer;
+    display:flex; align-items:center; justify-content:center; padding-bottom:4px;
+  }
+  .detail-title{font-size:17px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+
+  .code-box{
+    background:var(--green); color:#fff; border-radius:22px; padding:22px 20px;
+    text-align:center; margin-bottom:12px;
+    box-shadow:0 8px 24px rgba(46,125,91,.25);
+  }
+  .code-box .label{font-size:12px; opacity:.8; letter-spacing:2px;}
+  .code-box .big-code{
+    font-size:38px; font-weight:700; letter-spacing:2px;
+    font-family:"SF Mono",ui-monospace,Menlo,monospace; margin:8px 0 2px;
+  }
+  .code-box .station{font-size:14px; opacity:.92; margin-top:4px; line-height:1.4;}
+  .deadline{text-align:center; font-size:13px; color:var(--muted); margin-bottom:8px;}
+
+  .info-grid{
+    background:#fff; border-radius:16px; padding:12px 16px; margin-bottom:12px;
+    font-size:13px; color:#4A5568; line-height:1.9;
+    box-shadow:0 2px 8px rgba(0,0,0,.03);
+  }
+  .info-grid b{color:#2D3748; font-weight:600;}
+
+  .steps{display:flex; margin:14px 0 18px;}
+  .step{flex:1; display:flex; flex-direction:column; align-items:center; position:relative;}
+  .step .dot{width:20px; height:20px; border-radius:50%; background:#CBD5E0; z-index:1;}
+  .step.done .dot{background:var(--green);}
+  .step::after{
+    content:''; position:absolute; top:9px; left:50%;
+    width:100%; height:2px; background:var(--line); z-index:0;
+  }
+  .step.done::after{background:var(--green);}
+  .step:last-child::after{display:none;}
+  .step-label{font-size:12px; color:#A0AEC0; margin-top:8px;}
+  .step.done .step-label{color:var(--green); font-weight:600;}
+
+  .btn-primary{
+    width:100%; padding:15px; border-radius:16px; border:none;
+    background:var(--green); color:#fff; font-size:16px; font-weight:600;
+    cursor:pointer; margin-bottom:10px; box-shadow:0 4px 12px rgba(46,125,91,.25);
+  }
+  .btn-ghost{
+    width:100%; padding:15px; border-radius:16px; border:1.5px solid var(--line);
+    background:#fff; color:#4A5568; font-size:16px; font-weight:600;
+    cursor:pointer; margin-bottom:10px;
+  }
+  .btn-warn{
+    width:100%; padding:13px; border-radius:16px; border:none;
+    background:#FFFBEB; color:#92400E; font-size:14px; font-weight:600;
+    cursor:pointer; margin-bottom:10px;
+  }
+  .done-tip{text-align:center; font-size:14px; color:#A0AEC0; padding:14px;}
+
+  .note-box{
+    background:#FFFBEB; border-radius:14px; padding:14px 16px;
+    font-size:14px; color:#92400E; margin-bottom:10px; line-height:1.5;
+  }
+  .note-box .note-label{
+    font-size:11px; font-weight:700; letter-spacing:1px;
+    opacity:.7; display:block; margin-bottom:3px;
+  }
+
+  .section-title{
+    font-size:12px; font-weight:700; color:#A0AEC0;
+    margin:22px 0 12px; letter-spacing:1px;
+  }
+  .timeline{position:relative; padding-left:4px;}
+  .ev{display:flex; gap:12px; padding-bottom:16px; position:relative;}
+  .ev::before{
+    content:''; position:absolute; left:5px; top:12px; bottom:0;
+    width:1.5px; background:var(--line);
+  }
+  .ev:last-child::before{display:none;}
+  .ev-dot{width:11px; height:11px; border-radius:50%; background:var(--green); flex-shrink:0; margin-top:4px; z-index:1;}
+  .ev-body{flex:1;}
+  .ev-text{font-size:14px; color:#2D3748; line-height:1.45;}
+  .ev-time{font-size:12px; color:#A0AEC0; margin-top:2px;}
+
+  #sheet-root{position:absolute; inset:0; z-index:10; pointer-events:none;}
+  #sheet-root > *{pointer-events:auto;}
+  .sheet-mask{position:absolute; inset:0; background:rgba(0,0,0,.4); animation:fadeIn .2s;}
+  .sheet{
+    position:absolute; left:0; right:0; bottom:0; background:#fff;
+    border-radius:24px 24px 0 0; padding:22px 20px 34px;
+    animation:slideUp .25s ease-out;
+  }
+  .sheet-title{font-size:17px; font-weight:700; margin-bottom:14px;}
+  .sheet-options{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
+  .sheet-options button{
+    padding:14px 0; border-radius:14px; border:1.5px solid var(--line);
+    background:#fff; font-size:15px; font-weight:500; cursor:pointer; color:#2D3748;
+  }
+  .sheet-options button:active{background:var(--green-light); border-color:var(--green);}
+  .sheet-input{
+    width:100%; padding:14px; border-radius:14px; border:1.5px solid var(--line);
+    font-size:15px; margin-bottom:12px; outline:none;
+  }
+  @keyframes slideUp{from{transform:translateY(100%);} to{transform:translateY(0);}}
+  @keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+
+  .capture{
+    width:100%; border:2px dashed #CBD5E0; background:#fff; border-radius:18px;
+    padding:16px; margin-bottom:12px; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; gap:5px;
+  }
+  .capture svg{width:26px; height:26px; color:var(--green);}
+  .capture-text{font-size:15px; font-weight:600; color:#2D3748;}
+  .capture-hint{font-size:12px; color:#A0AEC0;}
+
+  .paste-card{
+    background:#fff; border-radius:18px; padding:16px; margin-bottom:14px;
+    box-shadow:0 2px 8px rgba(0,0,0,.04);
+  }
+  .paste-card label{font-size:13px; font-weight:600; color:var(--muted); display:block; margin-bottom:8px;}
+  .paste-card textarea{
+    width:100%; min-height:80px; border:1.5px solid var(--line); border-radius:12px;
+    padding:12px; font-size:14px; font-family:inherit; resize:none; outline:none;
+  }
+  .paste-card textarea:focus{border-color:var(--green);}
+  .parse-btn{
+    margin-top:10px; width:100%; padding:12px; border-radius:12px; border:none;
+    background:var(--green-light); color:var(--green); font-size:14px; font-weight:700; cursor:pointer;
+  }
+  .parse-btn.secondary{
+    margin-top:8px; background:#EDF2F7; color:#4A5568;
+  }
+
+  .field{margin-bottom:15px;}
+  .field label{display:block; font-size:13px; font-weight:600; color:var(--muted); margin-bottom:7px;}
+  .field input{
+    width:100%; padding:13px 15px; border-radius:14px; border:1.5px solid var(--line);
+    background:#fff; font-size:15px; outline:none; font-family:inherit; color:var(--text);
+  }
+  .field input:focus{border-color:var(--green);}
+  .field input::placeholder{color:#CBD5E0;}
+  .seg{display:flex; gap:8px;}
+  .seg button{
+    flex:1; padding:11px 0; border-radius:12px; border:1.5px solid var(--line);
+    background:#fff; font-size:14px; font-weight:600; cursor:pointer; color:#4A5568;
+  }
+  .seg button.active{background:var(--green); color:#fff; border-color:var(--green);}
+
+  .profile-card{
+    background:#fff; border-radius:20px; padding:20px; margin-bottom:16px;
+    display:flex; align-items:center; gap:14px; box-shadow:0 2px 8px rgba(0,0,0,.04);
+  }
+  .avatar{
+    width:52px; height:52px; border-radius:50%; background:var(--green-light);
+    color:var(--green); font-size:20px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .profile-name{font-size:18px; font-weight:700;}
+  .profile-sub{font-size:13px; color:var(--muted); margin-top:3px;}
+
+  .mine-section{
+    background:#fff; border-radius:18px; margin-bottom:14px; overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,.04);
+  }
+  .mine-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:15px 18px; border-bottom:1px solid var(--line);
+    font-size:15px; color:#2D3748;
+  }
+  .mine-row:last-child{border-bottom:none;}
+  .mine-row .right{font-size:14px; color:#A0AEC0;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; padding:14px 18px;}
+  .chip{
+    padding:7px 14px; border-radius:18px; background:var(--green-light);
+    color:var(--green); font-size:13px; font-weight:600;
+  }
+  .switch{
+    width:44px; height:26px; border-radius:13px; background:#CBD5E0;
+    position:relative; cursor:pointer; transition:background .2s; flex-shrink:0;
+  }
+  .switch.on{background:var(--green);}
+  .switch::after{
+    content:''; position:absolute; top:3px; left:3px;
+    width:20px; height:20px; border-radius:50%; background:#fff;
+    transition:transform .2s; box-shadow:0 1px 3px rgba(0,0,0,.2);
+  }
+  .switch.on::after{transform:translateX(18px);}
+
+  .toast{
+    position:absolute; bottom:110px; left:50%; transform:translateX(-50%);
+    background:rgba(26,32,44,.92); color:#fff; padding:10px 20px;
+    border-radius:20px; font-size:14px; z-index:100; animation:fadeIn .2s;
+    white-space:nowrap;
+  }
+
+  @media (max-width:480px){
+    body{background:var(--bg); align-items:stretch;}
+    .phone{width:100vw; height:100vh; max-height:100vh; border-radius:0; box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar">
+    <span>9:41</span>
+    <div class="sb-dots"><i></i><i></i><i></i></div>
+  </div>
+  <div id="app"></div>
+  <div id="sheet-root"></div>
+</div>
+
+<script>
+/* ============ 底部 Tab（预留扩展位） ============ */
+const TABS = [
+  { key: 'express', label: '快递' },
+  { key: 'mine',    label: '我的' }
+];
+
+/* ============ 真实数据 ============ */
+let seq = 30;
+let packages = [
+  {
+    id: 21,
+    title: '古法红糖',
+    source: '拼多多订单截图 + 妈妈微信',
+    recipient: '家',
+    code: 'H-3-19004',
+    tail: '',
+    station: '兔喜快递超市代收点（港汇中心商业街菜鸟驿站-101）',
+    courier: '中通快递',
+    trackingNo: '79170109462716',
+    deliveredAt: '今天 14:18 送达',
+    deadline: '驿站营业时尽快取',
+    area: '港汇中心',
+    status: 'waiting',
+    note: '上午没拿到，门没开；和极兔那个都没拿',
+    claimedBy: null,
+    pickedBy: null,
+    location: null,
+    events: [
+      { t: '昨天 上午', text: '妈妈：红糖到了。去拿一下哦' },
+      { t: '昨天 上午', text: '我：OK（只是知道了，未认领）' },
+      { t: '昨天 16:16', text: '妈妈转发极兔短信：凭16-5-0578到港汇极兔专营形象店取尾号4974包裹' },
+      { t: '昨天 16:17', text: '我：👌（只是知道了，未认领）' },
+      { t: '昨天 16:18', text: '妈妈：两个都没拿哦。红糖上午没拿到，门没开' },
+      { t: '刚刚', text: '补录拼多多截图：取件码 H-3-19004 · 兔喜代收点 · 中通 79170109462716 · 今天14:18送达' }
+    ]
+  },
+  {
+    id: 22,
+    title: '极兔速递包裹',
+    source: '妈妈微信转发短信',
+    recipient: '家',
+    code: '16-5-0578',
+    tail: '4974',
+    station: '港汇极兔专营形象店',
+    courier: '极兔速递',
+    trackingNo: '',
+    deliveredAt: '昨天 到店',
+    deadline: '尽快取',
+    area: '港汇中心',
+    status: 'waiting',
+    note: '两个都没拿哦，和红糖一起还没取',
+    claimedBy: null,
+    pickedBy: null,
+    location: null,
+    events: [
+      { t: '昨天 16:16', text: '妈妈转发：【极兔速递】凭16-5-0578到港汇极兔专营形象店取尾号4974包裹' },
+      { t: '昨天 16:17', text: '我：👌（只是知道了，未认领）' },
+      { t: '昨天 16:18', text: '妈妈：两个都没拿哦' }
+    ]
+  }
+];
+
+const state = {
+  view: 'home',
+  tab: 'express',
+  filter: 'waiting',
+  currentId: null
+};
+let draft = {};
+let sheetFor = null;
+let noteSheetFor = null;
+
+const homeConfig = {
+  members: ['我', '爸', '妈（王光霞）'],
+  locations: ['鞋柜', '玄关', '客厅', '厨房', '冰箱', '阳台'],
+  remindDeadline: true,
+  remindLocation: true
+};
+
+/* ============ 工具 ============ */
+function statusInfo(s) {
+  const map = {
+    waiting:  { label: '待取',      cls: 'waiting'  },
+    claimed:  { label: '已认领',    cls: 'claimed'  },
+    picked:   { label: '已取·待放', cls: 'picked'   },
+    stored:   { label: '已存放',    cls: 'stored'   },
+    archived: { label: '已完成',    cls: 'archived' }
+  };
+  return map[s] || map.waiting;
+}
+function countWaiting() { return packages.filter(p => p.status !== 'archived').length; }
+function countDone() { return packages.filter(p => p.status === 'archived').length; }
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.querySelector('.phone').appendChild(t);
+  setTimeout(() => t.remove(), 1800);
+}
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ============ 渲染入口 ============ */
+function render() {
+  const app = document.getElementById('app');
+  if (state.view === 'home') app.innerHTML = homeHTML();
+  else if (state.view === 'detail') app.innerHTML = detailHTML();
+  else if (state.view === 'add') app.innerHTML = addHTML();
+}
+
+/* ============ 底部 Tab ============ */
+function tabbarHTML() {
+  return `
+  <div class="tabbar">
+    ${TABS.map(t => `
+      <div class="tab ${state.tab === t.key ? 'active' : ''}" onclick="setBottomTab('${t.key}')">
+        ${tabIcon(t.key)}
+        <div>${t.label}</div>
+      </div>`).join('')}
+  </div>`;
+}
+function tabIcon(key) {
+  if (key === 'express') {
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+      <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+      <line x1="12" y1="22.08" x2="12" y2="12"/>
+    </svg>`;
+  }
+  if (key === 'mine') {
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+      <circle cx="12" cy="7" r="4"/>
+    </svg>`;
+  }
+  return '';
+}
+
+/* ============ 首页 ============ */
+function homeHTML() {
+  if (state.tab === 'mine') return mineHTML();
+  return expressHTML();
+}
+
+function cardHTML(p) {
+  const si = statusInfo(p.status);
+  const codeHtml = p.code
+    ? `<div class="code">${esc(p.code)}</div>${p.tail ? `<div class="tail">尾号 ${esc(p.tail)}</div>` : ''}`
+    : `<div class="code" style="font-size:18px;font-family:inherit">待补取件码</div>`;
+
+  let bottom = '';
+  if (p.status === 'claimed') {
+    bottom = `<div class="card-bottom"><span class="who">${esc(p.claimedBy)} 顺路去取</span></div>`;
+  } else if (p.status === 'picked') {
+    bottom = `<div class="card-bottom"><span class="who">${esc(p.pickedBy)} 已取，待放</span></div>`;
+  } else if (p.status === 'stored') {
+    bottom = `<div class="card-bottom"><span class="who">放在 ${esc(p.location)}</span></div>`;
+  } else if (p.status === 'waiting') {
+    bottom = `<div class="card-bottom">
+      <span class="who">还没人认领</span>
+      <button class="btn-mini" onclick="event.stopPropagation();claim(${p.id})">我顺路</button>
+    </div>`;
+  }
+
+  return `
+  <div class="card" onclick="openDetail(${p.id})">
+    <div class="card-top">
+      <span class="item-title">${esc(p.title)}</span>
+      <span class="tag tag-${si.cls}">${si.label}</span>
+    </div>
+    ${codeHtml}
+    <div class="meta">
+      ${esc(p.station)}
+      ${p.courier ? `<br>${esc(p.courier)}${p.trackingNo ? ' · ' + esc(p.trackingNo) : ''}` : ''}
+      ${p.deliveredAt ? `<br>${esc(p.deliveredAt)}` : ''}
+    </div>
+    ${p.note ? `<div class="warn-note">备注：${esc(p.note)}</div>` : ''}
+    ${bottom}
+  </div>`;
+}
+
+function expressHTML() {
+  const activeWaiting = packages.filter(p => p.status !== 'archived');
+  const sameAreaCount = activeWaiting.filter(p => p.area === '港汇中心').length;
+  const tripTip = sameAreaCount >= 2
+    ? `<div class="trip-tip">港汇中心有 ${sameAreaCount} 件待取：红糖 + 极兔，可顺路一起拿</div>`
+    : '';
+
+  const list = packages.filter(p =>
+    state.filter === 'waiting' ? p.status !== 'archived' : p.status === 'archived'
+  );
+  const cards = list.length
+    ? list.map(cardHTML).join('')
+    : `<div class="empty">${state.filter === 'waiting' ? '暂时没有待取的快递' : '还没有已完成的记录'}</div>`;
+
+  return `
+  <div class="page">
+    <div class="header">
+      <div>
+        <div class="title">家庭快递</div>
+        <div class="subtitle">${countWaiting()} 件待取 · 咱们仨共享</div>
+      </div>
+      <button class="add-btn" onclick="openAdd()">＋</button>
+    </div>
+    <div class="content">
+      <div class="filter">
+        <button class="${state.filter === 'waiting' ? 'active' : ''}" onclick="setFilter('waiting')">待取 ${countWaiting()}</button>
+        <button class="${state.filter === 'done' ? 'active' : ''}" onclick="setFilter('done')">已完成 ${countDone()}</button>
+      </div>
+      ${state.filter === 'waiting' ? tripTip : ''}
+      ${cards}
+    </div>
+    ${tabbarHTML()}
+  </div>`;
+}
+
+/* ============ 我的 ============ */
+function mineHTML() {
+  return `
+  <div class="page">
+    <div class="header">
+      <div>
+        <div class="title">我的</div>
+        <div class="subtitle">咱们仨(3) · 家庭记忆</div>
+      </div>
+    </div>
+    <div class="content">
+      <div class="profile-card">
+        <div class="avatar">家</div>
+        <div>
+          <div class="profile-name">咱们仨</div>
+          <div class="profile-sub">${homeConfig.members.length} 位成员 · 拿快递 MVP</div>
+        </div>
+      </div>
+
+      <div class="section-title">家 庭 成 员</div>
+      <div class="mine-section">
+        ${homeConfig.members.map(m => `
+          <div class="mine-row">
+            <span>${esc(m)}</span>
+            <span class="right">已加入</span>
+          </div>`).join('')}
+      </div>
+
+      <div class="section-title">常 用 存 放 位 置</div>
+      <div class="mine-section">
+        <div class="chips">
+          ${homeConfig.locations.map(l => `<span class="chip">${esc(l)}</span>`).join('')}
+        </div>
+      </div>
+
+      <div class="section-title">提 醒 设 置</div>
+      <div class="mine-section">
+        <div class="mine-row">
+          <span>截止前没人认领，提醒一次</span>
+          <div class="switch ${homeConfig.remindDeadline ? 'on' : ''}" onclick="toggleRemind('remindDeadline')"></div>
+        </div>
+        <div class="mine-row">
+          <span>已取但没写放哪，提醒一次</span>
+          <div class="switch ${homeConfig.remindLocation ? 'on' : ''}" onclick="toggleRemind('remindLocation')"></div>
+        </div>
+      </div>
+
+      <div class="section-title">关 于</div>
+      <div class="mine-section">
+        <div class="mine-row">
+          <span>当前模块</span>
+          <span class="right">快递协作</span>
+        </div>
+        <div class="mine-row">
+          <span>后续扩展</span>
+          <span class="right">医药 · 家务 · 位置记忆</span>
+        </div>
+      </div>
+      <div style="height:20px"></div>
+    </div>
+    ${tabbarHTML()}
+  </div>`;
+}
+
+/* ============ 详情 ============ */
+function actionsHTML(p) {
+  switch (p.status) {
+    case 'waiting':
+      return `
+        <button class="btn-primary" onclick="claim(${p.id})">我顺路，认领</button>
+        <button class="btn-ghost" onclick="pickup(${p.id})">我已经取了</button>
+        <button class="btn-warn" onclick="openNoteSheet(${p.id})">补充情况（如：门没开 / 没拿到）</button>`;
+    case 'claimed':
+      return `
+        <button class="btn-primary" onclick="pickup(${p.id})">我已取件</button>
+        <button class="btn-warn" onclick="openNoteSheet(${p.id})">补充情况（如：没开门）</button>`;
+    case 'picked':
+      return `<button class="btn-primary" onclick="openSheet(${p.id})">放好了，选位置</button>`;
+    case 'stored':
+      return `<button class="btn-primary" onclick="archive(${p.id})">完成，归档</button>`;
+    case 'archived':
+      return `<div class="done-tip">这个包裹已经归档</div>`;
+    default:
+      return '';
+  }
+}
+
+function detailHTML() {
+  const p = packages.find(x => x.id === state.currentId);
+  if (!p) return homeHTML();
+  const si = statusInfo(p.status);
+  const stepOrder = ['waiting', 'claimed', 'picked', 'stored'];
+  let idx = stepOrder.indexOf(p.status);
+  if (p.status === 'archived') idx = 4;
+  const steps = ['到站', '认领', '已取', '存放'];
+
+  return `
+  <div class="page">
+    <div class="detail-head">
+      <button class="back" onclick="goHome()">‹</button>
+      <div class="detail-title">${esc(p.title)}</div>
+      <span class="tag tag-${si.cls}" style="margin-left:auto">${si.label}</span>
+    </div>
+    <div class="content">
+      <div class="code-box">
+        <div class="label">取 件 码</div>
+        <div class="big-code">${esc(p.code || '待补')}</div>
+        ${p.tail ? `<div class="station">尾号 ${esc(p.tail)}</div>` : ''}
+        <div class="station">${esc(p.station)}</div>
+      </div>
+      <div class="deadline">${esc(p.deadline)}</div>
+
+      <div class="info-grid">
+        ${p.courier ? `<div><b>快递：</b>${esc(p.courier)}</div>` : ''}
+        ${p.trackingNo ? `<div><b>单号：</b>${esc(p.trackingNo)}</div>` : ''}
+        ${p.deliveredAt ? `<div><b>送达：</b>${esc(p.deliveredAt)}</div>` : ''}
+        ${p.area ? `<div><b>区域：</b>${esc(p.area)}</div>` : ''}
+        ${p.source ? `<div><b>来源：</b>${esc(p.source)}</div>` : ''}
+      </div>
+
+      <div class="steps">
+        ${steps.map((s, i) => `
+          <div class="step ${i <= idx ? 'done' : ''}">
+            <div class="dot"></div>
+            <div class="step-label">${s}</div>
+          </div>`).join('')}
+      </div>
+      ${actionsHTML(p)}
+      ${p.note ? `<div class="note-box"><span class="note-label">备 注 / 异 常</span>${esc(p.note)}</div>` : ''}
+      <div class="section-title">动 态</div>
+      <div class="timeline">
+        ${p.events.slice().reverse().map(e => `
+          <div class="ev">
+            <div class="ev-dot"></div>
+            <div class="ev-body">
+              <div class="ev-text">${esc(e.text)}</div>
+              <div class="ev-time">${esc(e.t)}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+      <div style="height:24px"></div>
+    </div>
+  </div>`;
+}
+
+/* ============ 录入 ============ */
+function addHTML() {
+  return `
+  <div class="page">
+    <div class="detail-head">
+      <button class="back" onclick="goHome()">‹</button>
+      <div class="detail-title">记一个快递</div>
+    </div>
+    <div class="content">
+      <div class="paste-card">
+        <label>粘贴群聊 / 短信 / 订单截图文字</label>
+        <textarea id="paste-area" placeholder="【极兔速递】凭16-5-0578到港汇极兔专营形象店取尾号4974包裹
+或：
+兔喜快递超市代收点 港汇中心商业街菜鸟驿站-101 取件码 H-3-19004 中通快递:79170109462716 今天14:18送达">${esc(draft.rawText || '')}</textarea>
+        <button class="parse-btn" onclick="parseRawText()">识别并填入下面</button>
+        <button class="parse-btn secondary" onclick="mockPddCapture()">模拟识别红糖拼多多截图</button>
+      </div>
+
+      <div class="field">
+        <label>物品 / 名称</label>
+        <input id="f-title" value="${esc(draft.title || '')}" placeholder="比如 古法红糖 / 极兔速递包裹" oninput="draft.title=this.value">
+      </div>
+
+      <div class="field">
+        <label>取件码</label>
+        <input id="f-code" value="${esc(draft.code || '')}" placeholder="比如 H-3-19004 / 16-5-0578" oninput="draft.code=this.value">
+      </div>
+
+      <div class="field">
+        <label>尾号（极兔这类可选）</label>
+        <input id="f-tail" value="${esc(draft.tail || '')}" placeholder="比如 4974" oninput="draft.tail=this.value">
+      </div>
+
+      <div class="field">
+        <label>驿站 / 代收点</label>
+        <input id="f-station" value="${esc(draft.station || '')}" placeholder="比如 兔喜快递超市代收点" oninput="draft.station=this.value">
+      </div>
+
+      <div class="field">
+        <label>快递公司（可选）</label>
+        <input id="f-courier" value="${esc(draft.courier || '')}" placeholder="比如 中通快递 / 极兔速递" oninput="draft.courier=this.value">
+      </div>
+
+      <div class="field">
+        <label>运单号（可选）</label>
+        <input id="f-tracking" value="${esc(draft.trackingNo || '')}" placeholder="比如 79170109462716" oninput="draft.trackingNo=this.value">
+      </div>
+
+      <div class="field">
+        <label>送达时间（可选）</label>
+        <input id="f-delivered" value="${esc(draft.deliveredAt || '')}" placeholder="比如 今天 14:18 送达" oninput="draft.deliveredAt=this.value">
+      </div>
+
+      <div class="field">
+        <label>备注 / 异常（可选）</label>
+        <input id="f-note" value="${esc(draft.note || '')}" placeholder="比如 上午没拿到，门没开" oninput="draft.note=this.value">
+      </div>
+
+      <button class="btn-primary" onclick="saveDraft()">记下来，全家可见</button>
+      <div style="height:16px"></div>
+    </div>
+  </div>`;
+}
+
+/* ============ 交互 ============ */
+function setBottomTab(t) { state.tab = t; state.view = 'home'; render(); }
+function setFilter(f) { state.filter = f; render(); }
+function openDetail(id) { state.currentId = id; state.view = 'detail'; render(); }
+function goHome() { state.view = 'home'; render(); }
+
+function openAdd() {
+  draft = {
+    title:'', recipient:'家', code:'', tail:'', station:'',
+    courier:'', trackingNo:'', deliveredAt:'', note:'', rawText:'', area:''
+  };
+  state.view = 'add';
+  render();
+}
+function toggleRemind(key) {
+  homeConfig[key] = !homeConfig[key];
+  render();
+  toast(homeConfig[key] ? '已开启提醒' : '已关闭提醒');
+}
+
+function parseRawText() {
+  const el = document.getElementById('paste-area');
+  const text = (el ? el.value : '').trim();
+  draft.rawText = text;
+  if (!text) { toast('先把文字贴进来'); return; }
+
+  // 拼多多/订单截图文字模式
+  if (/取件码|兔喜|菜鸟驿站|中通|送达/.test(text)) {
+    const codeM = text.match(/取件码\s*([A-Za-z0-9-]+)/);
+    const trackM = text.match(/(中通快递|圆通|申通|韵达|顺丰|极兔)[:：\s]*(\d{6,})/);
+    const timeM = text.match(/(今天|昨天)?\s*\d{1,2}:\d{2}\s*送达/);
+    draft.title = /红糖/.test(text) ? '古法红糖' : (draft.title || '拼多多包裹');
+    draft.code = codeM ? codeM[1] : draft.code;
+    draft.courier = trackM ? trackM[1] : (draft.courier || '中通快递');
+    draft.trackingNo = trackM ? trackM[2] : draft.trackingNo;
+    draft.deliveredAt = timeM ? timeM[0] : draft.deliveredAt;
+    draft.station = /兔喜/.test(text)
+      ? '兔喜快递超市代收点（港汇中心商业街菜鸟驿站-101）'
+      : (draft.station || '待补充代收点');
+    draft.area = '港汇中心';
+    draft.recipient = '家';
+    render();
+    toast('已识别订单截图信息');
+    return;
+  }
+
+  // 极兔短信模式
+  const codeMatch = text.match(/凭\s*([A-Za-z0-9-]+)\s*到\s*([^取]+?)(?:取|领取)/);
+  const tailMatch = text.match(/尾号\s*(\d+)/);
+  const courierMatch = text.match(/【([^】]+)】/);
+  if (codeMatch) {
+    draft.title = courierMatch ? `${courierMatch[1]}包裹` : '快递包裹';
+    draft.code = codeMatch[1];
+    draft.station = codeMatch[2].trim();
+    draft.tail = tailMatch ? tailMatch[1] : '';
+    draft.courier = courierMatch ? courierMatch[1] : '极兔速递';
+    draft.area = /港汇/.test(text) ? '港汇中心' : '';
+    draft.recipient = '家';
+    render();
+    toast('已识别极兔短信');
+    return;
+  }
+
+  // 口语句子
+  const arrive = text.match(/(.+?)到了/);
+  const title = arrive ? arrive[1].replace(/[，。,.!！\s]/g, '') : '';
+  draft.title = title || '待取物品';
+  draft.station = draft.station || '待补充位置';
+  draft.recipient = '家';
+  if (/门没开|没拿到|没取/.test(text)) draft.note = text;
+  render();
+  toast('已识别为口语句子');
+}
+
+function mockPddCapture() {
+  draft.title = '古法红糖';
+  draft.code = 'H-3-19004';
+  draft.tail = '';
+  draft.station = '兔喜快递超市代收点（港汇中心商业街菜鸟驿站-101）';
+  draft.courier = '中通快递';
+  draft.trackingNo = '79170109462716';
+  draft.deliveredAt = '今天 14:18 送达';
+  draft.area = '港汇中心';
+  draft.recipient = '家';
+  draft.note = '上午没拿到，门没开；和极兔那个都没拿';
+  render();
+  toast('已识别：H-3-19004 · 兔喜代收点 · 中通');
+}
+
+function saveDraft() {
+  if (!draft.title.trim() && !draft.code.trim()) {
+    toast('至少要填名称或取件码');
+    return;
+  }
+
+  // 如果已经存在同名/同取件码条目，做补全合并，而不是重复新增
+  const existing = packages.find(p =>
+    (draft.code && p.code && p.code === draft.code.trim()) ||
+    (draft.title && p.title === draft.title.trim() && p.status !== 'archived')
+  );
+
+  if (existing) {
+    existing.title = draft.title.trim() || existing.title;
+    existing.code = draft.code.trim() || existing.code;
+    existing.tail = draft.tail.trim() || existing.tail;
+    existing.station = draft.station.trim() || existing.station;
+    existing.courier = draft.courier.trim() || existing.courier;
+    existing.trackingNo = draft.trackingNo.trim() || existing.trackingNo;
+    existing.deliveredAt = draft.deliveredAt.trim() || existing.deliveredAt;
+    existing.note = draft.note.trim() || existing.note;
+    existing.area = draft.area || existing.area;
+    existing.events.push({
+      t: '刚刚',
+      text: `补全信息：${existing.code || ''} · ${existing.station}${existing.trackingNo ? ' · ' + existing.trackingNo : ''}`
+    });
+    state.view = 'home';
+    state.tab = 'express';
+    state.filter = 'waiting';
+    render();
+    toast('已合并补全到原条目');
+    return;
+  }
+
+  seq++;
+  packages.unshift({
+    id: seq,
+    title: draft.title.trim() || '快递包裹',
+    source: '手动/识别录入',
+    recipient: draft.recipient || '家',
+    code: draft.code.trim(),
+    tail: draft.tail.trim(),
+    station: draft.station.trim() || '待补充位置',
+    courier: draft.courier.trim(),
+    trackingNo: draft.trackingNo.trim(),
+    deliveredAt: draft.deliveredAt.trim(),
+    deadline: '尽快取',
+    area: draft.area || '',
+    status: 'waiting',
+    note: draft.note.trim() || null,
+    claimedBy: null,
+    pickedBy: null,
+    location: null,
+    events: [
+      { t: '刚刚', text: `记下来了：${draft.title.trim() || '快递包裹'}` },
+      ...(draft.note.trim() ? [{ t: '刚刚', text: `备注：${draft.note.trim()}` }] : [])
+    ]
+  });
+  state.view = 'home';
+  state.tab = 'express';
+  state.filter = 'waiting';
+  render();
+  toast('记好了，全家都能看到');
+}
+
+function claim(id) {
+  const p = packages.find(x => x.id === id);
+  if (!p || p.status !== 'waiting') return;
+  p.status = 'claimed';
+  p.claimedBy = '我';
+  p.events.push({ t: '刚刚', text: '我 认领了，顺路去取' });
+  render();
+}
+
+function pickup(id) {
+  const p = packages.find(x => x.id === id);
+  if (!p || ['picked','stored','archived'].includes(p.status)) return;
+  if (p.status === 'waiting') {
+    p.claimedBy = '我';
+    p.events.push({ t: '刚刚', text: '我 直接去取了' });
+  }
+  p.status = 'picked';
+  p.pickedBy = '我';
+  p.events.push({ t: '刚刚', text: '我 已取件，还没放好' });
+  render();
+}
+
+function openNoteSheet(id) {
+  noteSheetFor = id;
+  document.getElementById('sheet-root').innerHTML = `
+    <div class="sheet-mask" onclick="closeSheet()"></div>
+    <div class="sheet">
+      <div class="sheet-title">补充当前情况</div>
+      <input class="sheet-input" id="note-input" placeholder="比如：上午去门没开 / 没找到件">
+      <button class="btn-primary" onclick="saveNote()">记到动态里</button>
+      <button class="btn-ghost" onclick="closeSheet()">取消</button>
+    </div>`;
+}
+
+function saveNote() {
+  const input = document.getElementById('note-input');
+  const text = (input ? input.value : '').trim();
+  if (!text) { toast('写一句情况'); return; }
+  const p = packages.find(x => x.id === noteSheetFor);
+  if (p) {
+    p.note = text;
+    p.events.push({ t: '刚刚', text: `补充情况：${text}` });
+  }
+  closeSheet();
+  render();
+  toast('已记到动态里');
+}
+
+function openSheet(id) {
+  sheetFor = id;
+  const locs = homeConfig.locations;
+  document.getElementById('sheet-root').innerHTML = `
+    <div class="sheet-mask" onclick="closeSheet()"></div>
+    <div class="sheet">
+      <div class="sheet-title">放哪了？</div>
+      <div class="sheet-options">
+        ${locs.map(l => `<button onclick="store('${l}')">${esc(l)}</button>`).join('')}
+      </div>
+    </div>`;
+}
+
+function closeSheet() {
+  document.getElementById('sheet-root').innerHTML = '';
+  sheetFor = null;
+  noteSheetFor = null;
+}
+
+function store(loc) {
+  const p = packages.find(x => x.id === sheetFor);
+  if (!p) { closeSheet(); return; }
+  p.status = 'stored';
+  p.location = loc;
+  p.events.push({ t: '刚刚', text: `我 放到了 ${loc}` });
+  closeSheet();
+  render();
+}
+
+function archive(id) {
+  const p = packages.find(x => x.id === id);
+  if (!p) return;
+  p.status = 'archived';
+  p.events.push({ t: '刚刚', text: '已归档，这件事翻篇了' });
+  state.view = 'home';
+  state.tab = 'express';
+  render();
+  toast('已归档');
+}
+
+/* ============ 启动 ============ */
+render();
+</script>
+</body>
+</html>
