@@ -12,6 +12,8 @@
 - `default/profile/product.md` → quanttide-profile-of-founder `product/qtfounder.md`；`default/profile/agent.md` 原文追加进 `think/ai-integration.md`；`default/profile/execute.md` 原文追加进 `execute/index.md` 待办清单
 - `family/platform/provider.go`、`family/platform/lite.html` 迁出至 quanttide-founder-lab 仓 `examples/family/`，原文未改，空源目录删除
 - `family/profile/product.md` → quanttide-profile-of-founder `product/family.md`，原文未改，空源目录删除
+- `default/profile/meta.md` → quanttide-specification-of-founder `meta/layer.md`（分层与等级），原文未改，源目录清空保留
+- `default/specification/pay.md` → quanttide-specification-of-founder `product/pay.md`（支付领域分解框架，product/ 为新开区），原文未改，源目录清空保留
 
 ### Removed
 
