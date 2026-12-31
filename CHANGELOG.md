@@ -8,6 +8,10 @@
 
 ### Removed
 
+- 11 篇隔天日志迁出至 quanttide-journal-of-founder：`default/journal/2026-12-21.md`、`2026-12-23.md`、`2026-12-25.md`、`2026-12-26.md`、`2026-12-27.md`、`2026-12-28.md`、`2026-12-29.md`、`2026-12-30.md` → `data/journal/default/2026-12/`；`devops/journal/2026-12-25.md`、`2026-12-27.md` → `data/journal/devops/2026-12/`；`family/journal/2026-12-25.md` → `data/journal/family/2026-12/`；当天 2026-12-31 日志留守
+
+### Removed
+
 - `operation/` 整片迁出至 quanttide-context-of-product-operation（产品运营领域语境仓）：`journal/2026-12-12.md`、`profile/qtclass.md`、`platform/{lite,studio}.md`、`roadmap/index.md`，创始人与产品运营的上下文自此分离
 
 ### Removed
