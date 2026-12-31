@@ -8,6 +8,12 @@
 
 ### Removed
 
+- `default/roadmap/index.md`、`default/roadmap/wecom.md` 迁出至 quanttide-roadmap-of-founder：`default/index.md`、`default/wecom.md`；`devops/roadmap/index.md`（空文件）、`devops/roadmap/qtclass.md` 迁至 `data/roadmap/devops/`，原文未改
+- `default/profile/product.md` → quanttide-profile-of-founder `product/qtfounder.md`；`default/profile/agent.md` 原文追加进 `think/ai-integration.md`；`default/profile/execute.md` 原文追加进 `execute/index.md` 待办清单
+- `family/platform/provider.go`、`family/platform/lite.html` 迁出至 quanttide-founder-lab 仓 `examples/family/`，原文未改，空源目录删除
+
+### Removed
+
 - 11 篇隔天日志迁出至 quanttide-journal-of-founder：`default/journal/2026-12-21.md`、`2026-12-23.md`、`2026-12-25.md`、`2026-12-26.md`、`2026-12-27.md`、`2026-12-28.md`、`2026-12-29.md`、`2026-12-30.md` → `data/journal/default/2026-12/`；`devops/journal/2026-12-25.md`、`2026-12-27.md` → `data/journal/devops/2026-12/`；`family/journal/2026-12-25.md` → `data/journal/family/2026-12/`；当天 2026-12-31 日志留守
 
 ### Removed
