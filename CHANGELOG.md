@@ -11,6 +11,7 @@
 - `default/roadmap/index.md`、`default/roadmap/wecom.md` 迁出至 quanttide-roadmap-of-founder：`default/index.md`、`default/wecom.md`；`devops/roadmap/index.md`（空文件）、`devops/roadmap/qtclass.md` 迁至 `data/roadmap/devops/`，原文未改
 - `default/profile/product.md` → quanttide-profile-of-founder `product/qtfounder.md`；`default/profile/agent.md` 原文追加进 `think/ai-integration.md`；`default/profile/execute.md` 原文追加进 `execute/index.md` 待办清单
 - `family/platform/provider.go`、`family/platform/lite.html` 迁出至 quanttide-founder-lab 仓 `examples/family/`，原文未改，空源目录删除
+- `family/profile/product.md` → quanttide-profile-of-founder `product/family.md`，原文未改，空源目录删除
 
 ### Removed
 
